@@ -1,0 +1,30 @@
+<div class="kanban">
+    <div class="kanban__column kanban__column--pending">
+        <h3 class="kanban__column-title">Pendientes</h3>
+        <div cdkDropList id="pendingList" #pendingList="cdkDropList" [cdkDropListData]="pendingTasks()"
+            [cdkDropListConnectedTo]="[completedList]" class="kanban__list" (cdkDropListDropped)="drop($event)">
+            @for (task of pendingTasks(); track task.id) {
+            <div class="kanban__card" cdkDrag>
+                <div class="kanban__card-content">
+                    <h4 class="kanban__card-title">{{ task.title }}</h4>
+                    <p class="kanban__card-desc">{{ task.description }}</p>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+    <div class="kanban__column kanban__column--completed">
+        <h3 class="kanban__column-title">Completadas</h3>
+        <div cdkDropList id="completedList" #completedList="cdkDropList" [cdkDropListData]="completedTasks()"
+            [cdkDropListConnectedTo]="[pendingList]" class="kanban__list" (cdkDropListDropped)="drop($event)">
+            @for (task of completedTasks(); track task.id) {
+            <div class="kanban__card" cdkDrag>
+                <div class="kanban__card-content">
+                    <h4 class="kanban__card-title">{{ task.title }}</h4>
+                    <p class="kanban__card-desc">{{ task.description }}</p>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>

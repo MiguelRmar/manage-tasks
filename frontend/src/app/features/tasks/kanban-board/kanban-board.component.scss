@@ -1,0 +1,102 @@
+.kanban {
+    display: flex;
+    gap: 2rem;
+    padding: 1rem;
+    height: calc(100vh - 200px);
+
+    &__column {
+        flex: 1;
+        background: var(--bg-color);
+        border-radius: 8px;
+        padding: 1rem;
+        border: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+
+        &--pending {
+            // Styles for pending column if needed
+        }
+
+        &--completed {
+            // Styles for completed column if needed
+        }
+
+        &-title {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+    }
+
+    &__list {
+        flex: 1;
+        min-height: 100px;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    &__card {
+        padding: 1.2rem;
+        background: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: 0 4px 6px var(--shadow-color);
+        cursor: move;
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+        transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px var(--shadow-color);
+        }
+
+        &-title {
+            margin: 0 0 0.5rem 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        &-desc {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+    }
+}
+
+// CDK Specific Styles (required to be global or in component styles for drag preview)
+:host {
+    .cdk-drag-preview {
+        box-sizing: border-box;
+        border-radius: 12px;
+        padding: 1.2rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+
+        h4 {
+            margin: 0 0 0.5rem 0;
+        }
+
+        p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+    }
+
+    .cdk-drag-placeholder {
+        opacity: 0.3;
+        border: 2px dashed var(--border-color);
+        background: transparent;
+        border-radius: 12px;
+    }
+
+    .cdk-drag-animating {
+        transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+    }
+}
