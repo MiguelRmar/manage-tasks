@@ -4,6 +4,9 @@ import com.example.demo.model.dto.AuthResponse;
 import com.example.demo.model.dto.LoginRequest;
 import com.example.demo.security.JwtProvider;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.POST;
@@ -31,7 +34,10 @@ public class AuthController {
 
     @POST
     @Path("/login")
-    @Operation(summary = "Login", description = "Authenticates a user and returns a JWT token")
+    @Operation(summary = "User Login", description = "Authenticates a user with username and password, returning a JWT token for further requests.", responses = {
+            @ApiResponse(responseCode = "200", description = "Login successful", content = @Content(schema = @Schema(implementation = AuthResponse.class))),
+            @ApiResponse(responseCode = "401", description = "Invalid credentials")
+    })
     public Response login(LoginRequest loginRequest) {
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(loginRequest.getUsername(), loginRequest.getPassword()));

@@ -19,7 +19,6 @@ export class NotificationService {
         const id = this.nextId++;
         this.notifications.update(prev => [...prev, { message, type, id }]);
 
-        // Auto remove after 3 seconds
         setTimeout(() => {
             this.remove(id);
         }, 3000);
