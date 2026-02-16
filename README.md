@@ -49,7 +49,6 @@ cd backend
 mvn spring-boot:run
 ```
 -   API Root: `http://localhost:8080/api/v1`
--   **Swagger UI**: `http://localhost:8080/swagger-ui/index.html`
 
 #### 3. Frontend
 ```bash
@@ -58,6 +57,17 @@ npm install
 npm start
 ```
 -   App URL: `http://localhost:4200`
+
+---
+
+## 📄 Documentación de la API
+
+La API está documentada usando **OpenAPI 3.0 (Swagger)**. Una vez que el backend esté en ejecución, puedes acceder a la documentación interactiva en:
+
+-   **Swagger UI**: [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
+-   **OpenAPI Spec (JSON)**: [http://localhost:8080/api/openapi.json](http://localhost:8080/api/openapi.json)
+
+Desde Swagger UI, puedes probar directamente todos los endpoints de autenticación y tareas. Recuerda usar el botón **"Authorize"** para pegar tu token JWT después de hacer login.
 
 ---
 
