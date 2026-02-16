@@ -1,0 +1,89 @@
+<div class="task-manager">
+    <div class="header">
+        <h1>Gestor de Tareas</h1>
+        <div class="header-actions">
+            <button class="theme-btn" (click)="toggleTheme()"
+                [title]="themeService.darkMode() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'">
+                @if (themeService.darkMode()) {
+                🌞
+                } @else {
+                🌙
+                }
+            </button>
+            <button class="logout-btn" (click)="authService.logout()">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <div class="controls-row">
+        <div class="search-bar">
+            <input type="text" [(ngModel)]="searchTerm" (keyup.enter)="onSearch()"
+                placeholder="Buscar tareas por título..." class="search-input">
+            <button (click)="onSearch()" class="search-btn">Buscar</button>
+        </div>
+
+        <div class="view-toggle">
+            <button [class.active]="viewMode === 'list'" (click)="viewMode = 'list'" title="Vista de Lista">
+                📋
+            </button>
+            <button [class.active]="viewMode === 'board'" (click)="viewMode = 'board'" title="Vista de Tablero">
+                📊
+            </button>
+        </div>
+    </div>
+
+    @if (viewMode === 'list') {
+    <div class="filters">
+        <button [class.active]="taskService.statusFilter() === null" (click)="onFilterChange(null)">Todas</button>
+        <button [class.active]="taskService.statusFilter() === false"
+            (click)="onFilterChange(false)">Pendientes</button>
+        <button [class.active]="taskService.statusFilter() === true" (click)="onFilterChange(true)">Completadas</button>
+    </div>
+    }
+
+    <app-task-form></app-task-form>
+
+    @if (taskService.isLoading()) {
+    <div class="loading-overlay">
+        <div class="spinner"></div>
+        <span>Cargando tareas...</span>
+    </div>
+    }
+
+    <ul class="task-list">
+        @for (task of taskService.tasks(); track task.id) {
+        <li class="task-list__item" [class.task-list__item--completed]="task.completed">
+            <div class="task-list__info">
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" [checked]="task.completed" (change)="toggleTask(task)"
+                        [id]="'task-' + task.id">
+                </div>
+                <div class="text-content">
+                    <label [for]="'task-' + task.id" class="task-list__title">{{ task.title }}</label>
+                    @if (task.description) {
+                    <p class="task-list__desc">{{ task.description }}</p>
+                    }
+                </div>
+            </div>
+            <div class="task-list__actions">
+                <button (click)="onEdit(task)" class="task-list__edit-btn" [disabled]="task.completed" title="Editar">
+                    <i class="edit-icon"></i> Editar
+                </button>
+                <button (click)="onDelete(task.id!)" class="task-list__delete-btn" title="Eliminar">
+                    <i class="delete-icon"></i> Eliminar
+                </button>
+            </div>
+        </li>
+        } @empty {
+        <li class="task-list__empty">No se encontraron tareas.</li>
+        }
+    </ul>
+
+    @if (totalPages > 1) {
+    <div class="pagination">
+        <button [disabled]="taskService.currentPage() === 0" (click)="prevPage()" class="page-btn">Anterior</button>
+        <span class="page-info">Página {{ taskService.currentPage() + 1 }} de {{ totalPages }}</span>
+        <button [disabled]="taskService.currentPage() >= totalPages - 1" (click)="nextPage()"
+            class="page-btn">Siguiente</button>
+    </div>
+    }
+</div>

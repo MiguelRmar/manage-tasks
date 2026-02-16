@@ -1,0 +1,18 @@
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
+    <div class="task-form__group">
+        <input type="text" formControlName="title" placeholder="Nueva Tarea..." class="task-form__input">
+        <p *ngIf="taskForm.get('title')?.hasError('pattern') && taskForm.get('title')?.touched"
+            class="task-form__error">
+            El título no puede ser solo números
+        </p>
+    </div>
+    <div class="task-form__group">
+        <input type="text" formControlName="description" placeholder="Descripción (opcional)" class="task-form__input">
+    </div>
+    <button type="submit" [disabled]="taskForm.invalid" class="task-form__submit">
+        {{ taskService.selectedTask() ? 'Actualizar' : 'Guardar' }}
+    </button>
+    <button type="button" *ngIf="taskService.selectedTask()" (click)="cancelEdit()" class="task-form__cancel">
+        Cancelar
+    </button>
+</form>

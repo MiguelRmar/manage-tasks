@@ -1,0 +1,373 @@
+.task-manager {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 2.5rem;
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text-color);
+    transition: background 0.3s, color 0.3s;
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2.5rem;
+
+        h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+    }
+}
+
+.controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+
+    .search-bar {
+        flex: 1;
+        display: flex;
+        gap: 0.5rem;
+    }
+}
+
+.search-input {
+    flex: 1;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: var(--input-bg);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+
+    &:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+    }
+}
+
+.search-btn {
+    padding: 0.8rem 1.5rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+
+    &:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+.view-toggle {
+    display: flex;
+    background: var(--bg-color);
+    padding: 0.25rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+
+    button {
+        background: none;
+        border: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition: all 0.2s;
+
+        &:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        &.active {
+            background: var(--card-bg);
+            box-shadow: 0 1px 3px var(--shadow-color);
+        }
+    }
+}
+
+.theme-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    line-height: 1;
+    transition: background-color 0.3s;
+
+    &:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+    }
+}
+
+.filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+
+    button {
+        padding: 0.5rem 1.2rem;
+        border: 1px solid var(--border-color);
+        background: var(--card-bg);
+        border-radius: 20px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+            background: var(--bg-color);
+        }
+
+        &.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
+        }
+    }
+}
+
+.logout-btn {
+    padding: 0.6rem 1.2rem;
+    background-color: var(--card-bg);
+    color: var(--danger-color);
+    border: 2px solid var(--danger-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+
+    &:hover {
+        background-color: var(--danger-color);
+        color: white;
+    }
+}
+
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+
+    &__item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--card-bg);
+        padding: 1.2rem 1.5rem;
+        margin-bottom: 1rem;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+        &:hover {
+            transform: translateX(5px);
+            border-color: var(--border-color);
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+
+        &--completed {
+            opacity: 0.7;
+
+            .task-list__title {
+                text-decoration: line-through;
+                color: var(--text-secondary);
+            }
+
+            .task-list__desc {
+                color: var(--text-secondary);
+            }
+        }
+    }
+
+    &__info {
+        flex: 1;
+        display: flex;
+        align-items: flex-start;
+        gap: 1.2rem;
+
+        .checkbox-wrapper {
+            margin-top: 0.3rem;
+
+            input[type="checkbox"] {
+                width: 1.4rem;
+                height: 1.4rem;
+                cursor: pointer;
+            }
+        }
+
+        .text-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+    }
+
+    &__title {
+        font-weight: 600;
+        font-size: 1.15rem;
+        color: var(--text-color);
+        cursor: pointer;
+    }
+
+    &__desc {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    &__actions {
+        display: flex;
+        gap: 0.8rem;
+    }
+
+    &__edit-btn,
+    &__delete-btn {
+        padding: 0.6rem 1rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+    }
+
+    &__edit-btn {
+        background: var(--bg-color);
+        color: #ffc107;
+        border: 1px solid #ffc107;
+
+        &:hover:not(:disabled) {
+            background: #fff9e6;
+            transform: scale(1.05);
+        }
+    }
+
+    &__delete-btn {
+        background: var(--bg-color);
+        color: var(--danger-color);
+        border: 1px solid var(--danger-color);
+
+        &:hover {
+            background: #fff5f5;
+            transform: scale(1.05);
+        }
+    }
+
+    &__empty {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        border: 2px dashed var(--border-color);
+        border-radius: 12px;
+    }
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-top: 1px solid var(--border-color);
+
+    .page-btn {
+        padding: 0.6rem 1.2rem;
+        background: var(--bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        font-weight: 600;
+        color: var(--text-color);
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover:not(:disabled) {
+            background: var(--border-color);
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    .page-info {
+        font-weight: 500;
+        color: var(--text-secondary);
+    }
+}
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+
+    .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid var(--primary-color);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    span {
+        color: white;
+        font-weight: 600;
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,72 @@
+package com.example.demo.controller;
+
+import com.example.demo.model.dto.TaskDto;
+import com.example.demo.service.TaskService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+
+@Component
+@Path("/api/v1/tasks")
+@Tag(name = "Tasks", description = "API for managing tasks")
+@SecurityRequirement(name = "bearerAuth")
+@Produces(MediaType.APPLICATION_JSON)
+@Consumes(MediaType.APPLICATION_JSON)
+@RequiredArgsConstructor
+public class TaskController {
+
+    private final TaskService taskService;
+
+    @POST
+    @Operation(summary = "Create a new task", description = "Creates a new task in the system and returns the created task with its ID")
+    public Response createTask(@Valid TaskDto taskDto) {
+        TaskDto createdTask = taskService.createTask(taskDto);
+        return Response.status(Response.Status.CREATED).entity(createdTask).build();
+    }
+
+    @GET
+    @Path("/{id}")
+    @Operation(summary = "Get task by ID", description = "Returns a single task based on its unique ID")
+    public Response getTaskById(@PathParam("id") Long id) {
+        TaskDto task = taskService.getTaskById(id);
+        return Response.ok(task).build();
+    }
+
+    @GET
+    @Operation(summary = "Get tasks with pagination and filtering")
+    public Response getTasks(
+            @QueryParam("title") String title,
+            @QueryParam("completed") Boolean completed,
+            @QueryParam("page") @DefaultValue("0") int page,
+            @QueryParam("size") @DefaultValue("10") int size) {
+        List<TaskDto> tasks = taskService.getTasks(title, completed, page, size);
+        long total = taskService.getTotalTasks(title, completed);
+        return Response.ok(tasks)
+                .header("X-Total-Count", total)
+                .build();
+    }
+
+    @PUT
+    @Path("/{id}")
+    @Operation(summary = "Update an existing task", description = "Updates a task's information by its ID")
+    public Response updateTask(@PathParam("id") Long id, @Valid TaskDto taskDto) {
+        TaskDto updatedTask = taskService.updateTask(id, taskDto);
+        return Response.ok(updatedTask).build();
+    }
+
+    @DELETE
+    @Path("/{id}")
+    @Operation(summary = "Delete a task", description = "Deletes a task from the system by its ID")
+    public Response deleteTask(@PathParam("id") Long id) {
+        taskService.deleteTask(id);
+        return Response.noContent().build();
+    }
+}
