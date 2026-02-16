@@ -40,13 +40,11 @@ public class TaskMapper {
             return;
         }
         if (dto.getId() != null)
-            entity.setId(dto.getId()); // Usually distinct update logic
-        // But for updateTask, we usually copy all fields except IDs/Audit
+            entity.setId(dto.getId());
         if (dto.getTitle() != null)
             entity.setTitle(dto.getTitle());
         if (dto.getDescription() != null)
             entity.setDescription(dto.getDescription());
         entity.setCompleted(dto.isCompleted());
-        // createdAt/updatedAt handled by DB or listener
     }
 }

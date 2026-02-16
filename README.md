@@ -1,98 +1,93 @@
 # Proyecto: Gestor de Tareas (Sysman Test)
 
-Este repositorio contiene la solución completa para la prueba técnica, integrando una base de datos Oracle PL/SQL, un backend en Spring Boot y un frontend en Angular.
+Este repositorio contiene la solución completa para la prueba técnica, integrando una base de datos Oracle 23c, un backend en Spring Boot 3 y un frontend en Angular 17.
 
-## Arquitectura
+## 🏗️ Arquitectura
 
--   **Base de Datos**: Oracle Database 23c Free (Docker). Lógica de negocio encapsulada en paquetes PL/SQL (`TASK_PKG`).
--   **Backend**: Java 21 + Spring Boot 3. Conexión a DB vía JDBC usando `SimpleJdbcCall` para invocar procedimientos almacenados.
--   **Frontend**: Angular 17+. Arquitectura Limpia, Componentes Standalone y manejo de estado con **Signals**.
+-   **Base de Datos**: Oracle Database 23c Free. Lógica de negocio encapsulada en el paquete PL/SQL `TASK_PKG`.
+-   **Backend**: Spring Boot 3 + JDBC. Implementado con **JAX-RS (Jersey)**.
+-   **Frontend**: Angular 17. Uso de **Signals** para manejo de estado y diseño moderno con CSS Vanilla.
+-   **Seguridad**: JWT (JSON Web Token) para asegurar los endpoints de tareas.
+-   **Migraciones**: Flyway para el versionado de la base de datos.
 
 ---
 
-## Prerrequisitos Globales
+## 📋 Prerrequisitos
 
-Asegúrate de tener instalado:
 -   [Docker Desktop](https://www.docker.com/products/docker-desktop/)
--   [Java 21 (JDK)](https://adoptium.net/) (Recomendado usar [SDKMAN!](https://sdkman.io/))
--   [Node.js (LTS v18/v20)](https://nodejs.org/)
+-   [Java 21 (JDK)](https://adoptium.net/) (Si se ejecuta localmente)
+-   [Node.js (v18+)](https://nodejs.org/) (Si se ejecuta localmente)
 
 ---
 
-## 🚀 Guía de Ejecución
+## 🚀 Cómo Ejecutar el Proyecto
 
-Sigue estos pasos en orden para levantar toda la aplicación.
+### Opción A: Usando Docker (Recomendado)
 
-### 1. Base de Datos (Oracle)
+Esta opción levanta la base de datos, el backend y el frontend automáticamente.
 
-Ejecuta el contenedor de Docker que tendrá la base de datos Oracle.
+1.  Asegúrate de que los puertos `8080`, `4200` (o `80`) y `1521` estén libres.
+2.  Desde la raíz del proyecto, ejecuta:
+    ```bash
+    docker-compose up -d --build
+    ```
+3.  Accede a la aplicación en: **[http://localhost](http://localhost)**
 
+### Opción B: Ejecución Manual (Desarrollo)
+
+#### 1. Base de Datos (Docker)
+Levanta solo el contenedor de Oracle:
 ```bash
-# En la raíz del proyecto
-docker-compose up -d
+docker-compose up -d db
 ```
+*Espera a que el contenedor esté en estado 'healthy' (aprox. 1-2 min por primera vez).*
 
--   **Verificación**: Ejecuta `docker ps` y espera a que el estado sea `healthy` (puede tardar unos minutos la primera vez).
--   **Credenciales**:
-    -   Host: `localhost`
-    -   Puerto: `1521`
-    -   Usuario: `sysman`
-    -   Contraseña: `sysman`
-    -   SID/Service Name: `FREE`
-
-Los scripts de inicialización (`db/init.sql`) se ejecutan automáticamente al crear el contenedor.
-
-### 2. Backend (Spring Boot)
-
-El backend expone la API REST en el puerto `8080`.
-
->**Nota Importante**: Debido a restricciones de red, se ha incluido un archivo `settings.xml` en la carpeta `backend` para asegurar la descarga de dependencias desde Maven Central.
-
+#### 2. Backend
 ```bash
 cd backend
-
 # Asegúrate de usar Java 21
-sdk use java 21.0.2-open  # O configura tu JAVA_HOME manualmente
-
-# Compilar y Ejecutar
-./mvnw -s settings.xml clean spring-boot:run
+mvn spring-boot:run
 ```
+-   API Root: `http://localhost:8080/api/v1`
+-   **Swagger UI**: `http://localhost:8080/swagger-ui/index.html`
 
--   El servidor iniciará en: `http://localhost:8080`
--   Puedes probar que está corriendo: `curl http://localhost:8080/tasks`
-
-### 3. Frontend (Angular)
-
-El frontend es una aplicación SPA que consume la API del backend.
-
+#### 3. Frontend
 ```bash
 cd frontend
-
-# Instalar dependencias (solo la primera vez)
 npm install
-
-# Iniciar servidor de desarrollo
 npm start
 ```
-
--   La aplicación abrirá en: **[http://localhost:4200](http://localhost:4200)**
--   El frontend incluye un proxy (`proxy.conf.json`) para redirigir las llamas `/api` al backend (`localhost:8080`) configurada automáticamente.
+-   App URL: `http://localhost:4200`
 
 ---
 
-## Estructura del Repositorio
+## 🔐 Credenciales y Acceso
 
-```bash
-.
-├── db/                  # Scripts SQL y PL/SQL
-│   ├── 01_ddl/          # Tablas, Secuencias, Triggers
-│   ├── 03_packages/     # Paquetes (TASK_PKG)
-│   └── init.sql         # Script maestro
-├── backend/             # Proyecto Spring Boot
-│   ├── src/main/java    # Código fuente Java
-│   └── pom.xml          # Dependencias Maven
-├── frontend/            # Proyecto Angular
-│   ├── src/app/         # Componentes y Servicios (Core, Features)
-│   └── angular.json     # Configuración Angular
-└── docker-compose.yml   # Orquestación de contenedores
-```
+| Usuario | Contraseña | Rol |
+| :--- | :--- | :--- |
+| `admin` | `admin123` | Administrador / Usuario Base |
+
+### Datos de Conexión DB (Oracle)
+-   **Host**: `localhost`
+-   **Port**: `1521`
+-   **Service Name**: `FREEPDB1`
+-   **User/Schema**: `sysman` / `sysman`
+
+---
+
+## 📁 Estructura del Proyecto
+
+-   `db/`: Migraciones Flyway estructuradas por DDL, DML y Packages.
+-   `backend/`: Código fuente de la API REST, seguridad y lógica de persistencia.
+-   `frontend/`: Aplicación Angular con arquitectura por features.
+
+---
+
+## ✅ Funcionalidades Implementadas
+
+-   [x] CRUD de tareas vía Procedimientos Almacenados.
+-   [x] Filtrado por título y estado de completitud (en DB).
+-   [x] Paginación desde base de datos.
+-   [x] Autenticación JWT.
+-   [x] Documentación interactiva con OpenAPI/Swagger.
+-   [x] Frontend reactivo con Signals y persistencia de sesión.

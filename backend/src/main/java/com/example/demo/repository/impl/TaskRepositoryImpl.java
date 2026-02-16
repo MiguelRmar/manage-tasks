@@ -73,8 +73,6 @@ public class TaskRepositoryImpl implements TaskRepository {
                 }
                 task.setId(taskId.longValue());
 
-                // Fetch the created task to return full object (dates, etc)
-                // Ideally SP would return all fields, but we'll fetch for consistency
                 return findById(task.getId()).orElse(task);
         }
 
@@ -82,7 +80,7 @@ public class TaskRepositoryImpl implements TaskRepository {
         public Optional<Task> findById(Long id) {
                 return jdbcTemplate.execute((ConnectionCallback<Optional<Task>>) con -> {
                         try (CallableStatement cs = con.prepareCall("{ ? = call TASK_PKG.GET_TASK_BY_ID(?) }")) {
-                                cs.registerOutParameter(1, -10); // OracleTypes.CURSOR
+                                cs.registerOutParameter(1, -10);
                                 cs.setLong(2, id);
                                 cs.execute();
                                 try (ResultSet rs = (ResultSet) cs.getObject(1)) {
@@ -99,7 +97,7 @@ public class TaskRepositoryImpl implements TaskRepository {
         public List<Task> findAll() {
                 return jdbcTemplate.execute((ConnectionCallback<List<Task>>) con -> {
                         try (CallableStatement cs = con.prepareCall("{ ? = call TASK_PKG.GET_ALL_TASKS() }")) {
-                                cs.registerOutParameter(1, -10); // OracleTypes.CURSOR
+                                cs.registerOutParameter(1, -10);
                                 cs.execute();
                                 try (ResultSet rs = (ResultSet) cs.getObject(1)) {
                                         List<Task> tasks = new ArrayList<>();
@@ -118,15 +116,15 @@ public class TaskRepositoryImpl implements TaskRepository {
                 return jdbcTemplate.execute((ConnectionCallback<List<Task>>) con -> {
                         try (CallableStatement cs = con
                                         .prepareCall("{ ? = call TASK_PKG.GET_TASKS_FILTERED(?, ?, ?, ?) }")) {
-                                cs.registerOutParameter(1, -10); // OracleTypes.CURSOR
+                                cs.registerOutParameter(1, -10);
                                 cs.setString(2, title);
                                 if (completed != null) {
                                         cs.setInt(3, completed ? 1 : 0);
                                 } else {
                                         cs.setNull(3, java.sql.Types.INTEGER);
                                 }
-                                cs.setInt(4, page * size); // Offset
-                                cs.setInt(5, size); // Limit
+                                cs.setInt(4, page * size);
+                                cs.setInt(5, size);
 
                                 cs.execute();
                                 try (ResultSet rs = (ResultSet) cs.getObject(1)) {
